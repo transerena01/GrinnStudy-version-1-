@@ -1,0 +1,23 @@
+/* Tailwind normally auto-detects its scan root by walking up to the nearest .git
+   folder. In this environment that resolves to the user's home directory (not this
+   project), which made it scan sibling projects for candidate class names too.
+   Disabling auto-detection and listing sources explicitly avoids depending on where
+   .git happens to live. */
+@import "tailwindcss" source(none);
+@source "./**/*.{ts,tsx}";
+@source "../index.html";
+
+/* HSSC brand — warm/playful, per DESIGN.md. Status colors (roomState.ts) are kept
+   separate from this brand palette on purpose: DESIGN.md requires status colors to
+   never be confused with brand pink, so they're defined and validated independently
+   (see scripts/validate_palette.js run against them). */
+@theme {
+  --color-cream: #fff3f6;
+  --color-brand-pink: #ffd6e0;
+  --color-brand-pink-soft: #ffeaf0;
+  --color-ink: #1a1a1a;
+}
+
+body {
+  background-color: var(--color-cream);
+}
